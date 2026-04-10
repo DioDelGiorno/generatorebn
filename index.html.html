@@ -734,19 +734,15 @@
     };
 
     let idx = 0;
-    if (pinnedStart !== null) {
-      grid.appendChild(makeChip(pinnedStart, 'pinned-start', idx++));
-    }
-    display.forEach((n, i) => {
-      grid.appendChild(makeChip(n, '', idx++));
-    });
-    if (pinnedEnd !== null) {
-      grid.appendChild(makeChip(pinnedEnd, 'pinned-end', idx++));
-    }
-
-    container.innerHTML = '';
-    container.appendChild(grid);
-  }
+    if (pinnedStart !== null) {
+      grid.appendChild(makeChip(pinnedStart, '', idx++)); // Rimossa la classe speciale
+    }
+    display.forEach((n, i) => {
+      grid.appendChild(makeChip(n, '', idx++));
+    });
+    if (pinnedEnd !== null) {
+      grid.appendChild(makeChip(pinnedEnd, '', idx++)); // Rimossa la classe speciale
+    }  
 
   // --- Stats ---
   function updateStats() {
